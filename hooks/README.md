@@ -37,6 +37,7 @@ User request → Claude picks a tool → PreToolUse hook runs → Tool executes 
 | **Prettier format** | `Edit` | Auto-formats JS/TS files with Prettier after edits |
 | **TypeScript check** | `Edit` | Runs `tsc --noEmit` after editing `.ts`/`.tsx` files |
 | **console.log warning** | `Edit` | Warns about `console.log` statements in edited files |
+| **Document changes tracker** | `Edit\|Write\|MultiEdit` | Records code files the agent writes for the Stop check below |
 
 ### Lifecycle Hooks
 
@@ -45,6 +46,7 @@ User request → Claude picks a tool → PreToolUse hook runs → Tool executes 
 | **Session start** | `SessionStart` | Loads previous context and detects package manager |
 | **Pre-compact** | `PreCompact` | Saves state before context compaction |
 | **Console.log audit** | `Stop` | Checks all modified files for `console.log` after each response |
+| **Document changes** | `Stop` | Sends the agent back once when code it wrote exceeds the comment limit (see `skills/aw-document-changes`) |
 | **Session summary** | `Stop` | Persists session state when transcript path is available |
 | **Pattern extraction** | `Stop` | Evaluates session for extractable patterns (continuous learning) |
 | **Cost tracker** | `Stop` | Emits lightweight run-cost telemetry markers |

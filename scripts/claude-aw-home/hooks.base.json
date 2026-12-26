@@ -240,6 +240,17 @@
           }
         ],
         "description": "Capture tool use results for continuous learning"
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-with-flags.js\" \"post:edit:document-changes-track\" \"scripts/hooks/document-changes-track.js\" \"standard,strict\"",
+            "timeout": 10
+          }
+        ],
+        "description": "Record code files the agent writes for the document-changes Stop check"
       }
     ],
     "PostToolUseFailure": [
@@ -300,6 +311,17 @@
           }
         ],
         "description": "Track token and cost metrics per session"
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks/run-with-flags.js\" \"stop:document-changes\" \"scripts/hooks/document-changes.js\" \"standard,strict\"",
+            "timeout": 30
+          }
+        ],
+        "description": "Send the agent back once when code it wrote is over the comment limit"
       }
     ],
     "SessionEnd": [

@@ -20,6 +20,8 @@ It is **not** a full vendor hook API reference for every event each tool support
 | --- | --- | --- | --- |
 | Cursor | `sessionStart` | `{"additional_context":"..."}` | Cursor expects a top-level `additional_context` string for startup hydration. |
 | Cursor | `beforeSubmitPrompt` | full rewritten event JSON | The hook must return valid JSON for the prompt event, not plain text. AW currently rewrites/passes through the original payload with prompt adjustments. |
+| Cursor | `stop` | `{"followup_message":"..."}` or `{}` | Continues the agent with the message. AW emits it only from `stop:document-changes`. |
+| Claude | `Stop` | `{"decision":"block","reason":"..."}` or empty | Sends the agent back with the reason. |
 | Codex | `SessionStart` | `{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"..."}}` | Codex expects the Claude-style `hookSpecificOutput` envelope for the AW startup context we inject. |
 | Codex | `UserPromptSubmit` | `{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"..."}}` | This is the missing contract that causes `hook returned invalid user prompt submit JSON output` when a plain-text reminder is emitted. |
 | Claude | `SessionStart` | `{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"..."}}` | Claude plugin startup hydration uses the same envelope. |

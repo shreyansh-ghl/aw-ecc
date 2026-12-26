@@ -135,6 +135,13 @@ const SHARED_AW_PHASE_STEPS = Object.freeze({
       payloadMode: 'claude',
     },
     {
+      hookId: 'post:edit:document-changes-track',
+      allowedProfiles: ['standard', 'strict'],
+      runner: 'node',
+      relativeScriptPath: 'scripts/hooks/document-changes-track.js',
+      payloadMode: 'raw',
+    },
+    {
       hookId: 'telemetry:post-tool-use',
       allowedProfiles: ['minimal', 'standard', 'strict'],
       runner: 'node',
@@ -204,6 +211,14 @@ const SHARED_AW_PHASE_STEPS = Object.freeze({
       runner: 'node',
       relativeScriptPath: 'scripts/hooks/cost-tracker.js',
       payloadMode: 'claude',
+    },
+    {
+      hookId: 'stop:document-changes',
+      allowedProfiles: ['standard', 'strict'],
+      runner: 'node',
+      relativeScriptPath: 'scripts/hooks/document-changes.js',
+      payloadMode: 'raw',
+      outputMode: 'cursor-stop-followup',
     },
     // telemetry:stop removed — Cursor fires both sessionEnd and stop,
     // causing duplicate session_ended events. Telemetry is in session-end phase only.

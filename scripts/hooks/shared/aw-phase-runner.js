@@ -46,6 +46,16 @@ function formatCursorSessionStartOutput(stdout) {
   return '{}';
 }
 
+/** Cursor continues the agent from `followup_message`; Claude uses `decision: block`. */
+function formatCursorStopOutput(stdout) {
+  try {
+    const { decision, reason } = JSON.parse(stdout);
+    return decision === 'block' && reason ? `${JSON.stringify({ followup_message: reason })}\n` : null;
+  } catch (_error) {
+    return null;
+  }
+}
+
 function resolveStepOutput(step, execution) {
   if (!execution) {
     return null;
@@ -54,6 +64,8 @@ function resolveStepOutput(step, execution) {
   switch (step.outputMode) {
     case 'cursor-session-start':
       return formatCursorSessionStartOutput(execution.stdout);
+    case 'cursor-stop-followup':
+      return formatCursorStopOutput(execution.stdout);
     default:
       return null;
   }

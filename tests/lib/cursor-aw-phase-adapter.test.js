@@ -237,6 +237,8 @@ async function runTests() {
       { type: 'node', relativeScriptPath: 'scripts/hooks/evaluate-session.js', payload: { transformed: true } },
       { type: 'enabled', hookId: 'stop:cost-tracker' },
       { type: 'node', relativeScriptPath: 'scripts/hooks/cost-tracker.js', payload: { transformed: true } },
+      { type: 'enabled', hookId: 'stop:document-changes' },
+      { type: 'node', relativeScriptPath: 'scripts/hooks/document-changes.js', payload: raw },
     ]);
   })) passed++; else failed++;
 
@@ -317,6 +319,8 @@ async function runTests() {
       { type: 'node', relativeScriptPath: 'scripts/hooks/post-edit-typecheck.js', payload: { transformed: 'edit' } },
       { type: 'enabled', hookId: 'post:edit:console-warn' },
       { type: 'node', relativeScriptPath: 'scripts/hooks/post-edit-console-warn.js', payload: { transformed: 'edit' } },
+      { type: 'enabled', hookId: 'post:edit:document-changes-track' },
+      { type: 'node', relativeScriptPath: 'scripts/hooks/document-changes-track.js', payload: raw },
       { type: 'enabled', hookId: 'telemetry:post-tool-use' },
       { type: 'node', relativeScriptPath: 'scripts/hooks/aw-usage-post-tool-use.js', payload: { transformed: 'edit' } },
     ]);

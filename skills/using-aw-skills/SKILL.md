@@ -108,7 +108,7 @@ If a follow-up changes the nature of the work (e.g. review session becomes "patc
 
 ## Public Surface
 
-`/aw:plan` · `/aw:build` (alias: `/aw:execute`) · `/aw:investigate` · `/aw:test` (alias: `/aw:verify`) · `/aw:review` · `/aw:deploy` · `/aw:ship` · `/aw:feature` · `/aw:adk` · `/aw:publish`
+`/aw:plan` · `/aw:build` (alias: `/aw:execute`) · `/aw:investigate` · `/aw:test` (alias: `/aw:verify`) · `/aw:review` · `/aw:deploy` · `/aw:ship` · `/aw:feature` · `/aw:adk` · `/aw:publish` · `/aw:document-changes`
 
 Honor explicit `/aw:<command>` the user types; do not reinterpret.
 
@@ -126,6 +126,7 @@ Honor explicit `/aw:<command>` the user types; do not reinterpret.
 | `/aw:feature` | Guided phase-by-phase SDLC (18 phases) | `state.json`, delegates to stage skills |
 | `/aw:adk` | Author, score, fix, audit any registry artifact (command, agent, skill, rule, eval) | Registry artifacts, evals, `aw link` sync |
 | `/aw:publish` | Push local artifacts to remote registry via PR (dry-run + confirm gate) | PR to platform-docs |
+| `/aw:document-changes` | Move excess code comments into docs beside the file; update module changelogs | `<filename>.md`, `changelog.md` |
 
 ## Intent Routing (quick map)
 
@@ -141,6 +142,7 @@ Honor explicit `/aw:<command>` the user types; do not reinterpret.
 | "idea → production", "do the whole flow", "PR AND deploy" | `aw-yolo` (internal, not a public route — user should stage explicitly) |
 | "create an agent/skill/command/rule/eval", "score my skill", "audit all agents", "ADK", "developer kit" | `/aw:adk` |
 | "push this agent/skill/rule to the registry", "publish registry changes", "sync to platform-docs", "aw push" (NOT regular git push or code PRs) | `/aw:publish` |
+| "too many comments", "move these comments to docs", "clean up the comments you added" | `/aw:document-changes` |
 
 ## Scope Guardrails
 
